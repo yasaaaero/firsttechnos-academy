@@ -1,80 +1,92 @@
 
 @import 'bootstrap/dist/css/bootstrap.min.css';
 
-/* =====================================
-   FIRSTTECHNOS ACADEMY - GLOBAL STYLE
-===================================== */
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
 
 body {
-    margin: 0;
-    background: #ffffff;
-}
-
-/* =====================================
-   NAVBAR
-===================================== */
-
-nav.navbar {
-    background: linear-gradient(
-        180deg,
-        #071fa8 0%,
-        #1b4dcc 100%
-    ) !important;
-}
-
-/* =====================================
-   HOME HERO GRADIENT
-===================================== */
-
-.fta-hero {
-    min-height: 680px;
-    margin: 0;
-    padding: 0 6%;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
-    border-radius: 0;
-    color: #ffffff;
-
-    background: linear-gradient(
-        180deg,
-        #1b4dcc 0%,
-        #347de5 30%,
-        #70baf5 60%,
-        #c5eafb 82%,
-        #ffffff 100%
-    );
+    background: #c5eafb;
 }
 
-/* Logo di pojok kiri atas */
-
-.fta-hero-header {
-    padding-top: 28px;
+nav.navbar {
+    background: linear-gradient(180deg, #071fa8 0%, #1b4dcc 100%);
+    padding-left: 0;
+    padding-right: 0;
 }
 
-.fta-logo-link {
-    display: inline-block;
-    line-height: 0;
+nav.navbar .container,
+nav.navbar .container-fluid {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding-left: 24px;
+    padding-right: 24px;
 }
 
-.fta-logo {
+.navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 0;
+    margin-right: auto;
+}
+
+.navbar-logo {
     display: block;
     width: 230px;
     max-width: 100%;
     height: auto;
     object-fit: contain;
-    mix-blend-mode: normal;
 }
 
-/* =====================================
-   HERO CONTENT
-===================================== */
+main {
+    flex: 1 0 auto;
+    background: transparent;
+}
+
+body:has(.fta-hero) nav.navbar {
+    background: #1b4dcc;
+}
+
+body:has(.fta-hero) main.container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #c5eafb;
+}
+
+.fta-hero {
+    width: 100%;
+    min-height: calc(100vh - 130px);
+    margin: 0;
+    padding: 0 6%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-sizing: border-box;
+    color: #ffffff;
+    background: linear-gradient(
+        180deg,
+        #1b4dcc 0%,
+        #347de5 30%,
+        #70baf5 60%,
+        #c5eafb 85%,
+        #c5eafb 100%
+    );
+}
 
 .fta-hero-content {
     width: 100%;
     max-width: 760px;
     margin: auto 0;
-    padding: 65px 0 90px;
+    padding: 65px 0 70px;
 }
 
 .fta-label {
@@ -109,10 +121,6 @@ nav.navbar {
     font-size: 1.1rem;
     line-height: 1.8;
 }
-
-/* =====================================
-   BUTTONS
-===================================== */
 
 .fta-buttons {
     display: flex;
@@ -153,10 +161,6 @@ nav.navbar {
     color: #ffffff;
 }
 
-/* =====================================
-   BOTTOM NOTE
-===================================== */
-
 .fta-bottom-note {
     padding: 18px 0 24px;
     color: #1745a8;
@@ -165,18 +169,106 @@ nav.navbar {
     letter-spacing: 3px;
 }
 
-/* =====================================
-   MOBILE RESPONSIVE
-===================================== */
+body:not(:has(.fta-hero)) main {
+    width: 100%;
+    max-width: 100%;
+    padding: 48px 6%;
+    background: linear-gradient(
+        180deg,
+        #1b4dcc 0%,
+        #347de5 30%,
+        #70baf5 60%,
+        #c5eafb 85%,
+        #c5eafb 100%
+    );
+    color: #ffffff;
+}
+
+body:not(:has(.fta-hero)) main .container,
+body:not(:has(.fta-hero)) main .container-fluid {
+    background: transparent;
+}
+
+body:not(:has(.fta-hero)) main .text-secondary {
+    color: #f0f6ff !important;
+}
+
+.card {
+    background: #ffffff !important;
+    color: #212529 !important;
+    opacity: 1;
+}
+
+.card h1,
+.card h2,
+.card h3,
+.card h4,
+.card h5,
+.card h6,
+.card p,
+.card span,
+.card label,
+.card li {
+    color: #212529 !important;
+    opacity: 1 !important;
+}
+
+.card .text-primary {
+    color: #3768f5 !important;
+}
+
+.card .text-secondary {
+    color: #6c757d !important;
+}
+
+.about-section {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 45px 20px;
+}
+
+.about-header {
+    margin-bottom: 30px;
+}
+
+.about-section h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+}
+
+.about-section h3 {
+    font-size: 1.5rem;
+}
+
+.about-section p {
+    line-height: 1.8;
+}
+
+.about-contact {
+    padding-top: 20px;
+}
+
+.fta-footer {
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    margin: 0;
+    padding: 22px 15px;
+    background: #c5eafb !important;
+    color: #718096 !important;
+    border: none !important;
+    text-align: center;
+}
 
 @media (max-width: 576px) {
+    .navbar-logo {
+        width: 175px;
+    }
+
     .fta-hero {
         min-height: 620px;
         padding: 0 22px;
-    }
-
-    .fta-logo {
-        width: 185px;
     }
 
     .fta-hero-content {
@@ -202,230 +294,108 @@ nav.navbar {
     }
 }
 
-/* FIX: HOME FULL WIDTH TANPA KOTAK PUTIH */
-
-body:has(.fta-hero) {
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #071fa8 !important;
+.card,
+.card .card-body {
+    background-color: #ffffff !important;
+    opacity: 1 !important;
 }
 
-/* Hilangkan jarak container di halaman Home */
-body:has(.fta-hero) main.container,
-body:has(.fta-hero) main.container-fluid,
-body:has(.fta-hero) .container:has(.fta-hero),
-body:has(.fta-hero) .container-fluid:has(.fta-hero) {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
+.card h1,
+.card h2,
+.card h3,
+.card h4,
+.card h5,
+.card h6,
+.card p,
+.card span,
+.card div,
+.card small,
+.card a,
+.card li {
+    color: #111111 !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+    -webkit-text-fill-color: #111111 !important;
 }
 
-/* Bentangkan gradasi sampai tepi layar */
-body:has(.fta-hero) .fta-hero {
-    width: 100% !important;
-    min-height: 680px;
-    margin: 0 !important;
-    padding: 0 6%;
-    border-radius: 0 !important;
-    box-sizing: border-box;
-
-    background: linear-gradient(
-        180deg,
-        #1b4dcc 0%,
-        #347de5 30%,
-        #70baf5 60%,
-        #c5eafb 82%,
-        #ffffff 100%
-    ) !important;
+.card p,
+.card .card-text {
+    color: #111111 !important;
+    font-weight: 400 !important;
+    opacity: 1 !important;
 }
 
-body:has(.fta-hero) main,
-body:has(.fta-hero) main > .container,
-body:has(.fta-hero) main > .container-fluid {
-    padding-top: 0 !important;
-    margin-top: 0 !important;
+.card h5 {
+    font-weight: 700 !important;
 }
 
-/* Warna navbar menyambung ke Home */
-body:has(.fta-hero) nav.navbar {
-    margin-bottom: 0 !important;
-    background: #1b4dcc !important;
-}
 
-@media (max-width: 576px) {
-    body:has(.fta-hero) .fta-hero {
-        min-height: 620px;
-        padding: 0 22px;
-    }
-}
+/* GALLERY PAGE */
 
-.navbar-brand {
-    display: inline-flex;
-    align-items: center;
-    margin-right: auto;
-}
-
-.navbar-logo {
-    display: block;
-    width: 230px;
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-    mix-blend-mode: normal;
-}
-
-@media (max-width: 576px) {
-    .navbar-logo {
-        width: 175px;
-    }
-}
-
-nav.navbar {
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-}
-
-nav.navbar .container,
-nav.navbar .container-fluid {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding-left: 24px !important;
-    padding-right: 24px !important;
-}
-
-nav.navbar .navbar-brand {
-    margin-left: 0 !important;
-    margin-right: auto !important;
-}
-
-nav.navbar .navbar-logo {
-    width: 230px;
-    height: auto;
-    display: block;
-    mix-blend-mode: normal;
-}
-
-body {
-    background: linear-gradient(
-        180deg,
-        #1b4dcc 0%,
-        #347de5 30%,
-        #70baf5 60%,
-        #c5eafb 82%,
-        #ffffff 100%
-    );
-    background-attachment: fixed;
-    min-height: 100vh;
-}
-
-nav.navbar {
-    background: linear-gradient(
-        180deg,
-        #071fa8 0%,
-        #1b4dcc 100%
-    ) !important;
-}
-
-main,
-main.container,
-main.container-fluid {
-    background: transparent !important;
-}
-
-.card {
-    background-color: rgba(255, 255, 255, 0.96);
-}
-
-h1,
-h2,
-h3 {
-    color: inherit;
-}
-
-html,
-body {
-    min-height: 100%;
-    margin: 0;
-    background: #c5eafb !important;
-}
-
-nav.navbar {
-    background: linear-gradient(
-        180deg,
-        #071fa8 0%,
-        #1b4dcc 100%
-    ) !important;
-}
-
-body:not(:has(.fta-hero)) main,
-body:not(:has(.fta-hero)) main.container,
-body:not(:has(.fta-hero)) main.container-fluid {
-    background: linear-gradient(
-        180deg,
-        #1b4dcc 0%,
-        #347de5 30%,
-        #70baf5 60%,
-        #c5eafb 82%,
-        #ffffff 100%
-    ) !important;
-
-    min-height: calc(100vh - 150px);
+.gallery-section {
     width: 100%;
-    max-width: 100%;
-    margin: 0;
-    padding: 48px 6% !important;
-    box-sizing: border-box;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
 }
 
-body:not(:has(.fta-hero)) main .container,
-body:not(:has(.fta-hero)) main .container-fluid {
-    background: transparent !important;
+.gallery-header h1 {
+    color: #ffffff !important;
+    font-size: clamp(2rem, 4vw, 3rem);
 }
 
-body:has(.fta-hero) .fta-hero {
-    background: linear-gradient(
-        180deg,
-        #1b4dcc 0%,
-        #347de5 30%,
-        #70baf5 60%,
-        #c5eafb 82%,
-        #ffffff 100%
-    ) !important;
-}
-
-.card {
-    background-color: rgba(255, 255, 255, 0.96);
-}
-
-body:not(:has(.fta-hero)) main h1,
-body:not(:has(.fta-hero)) main h2,
-body:not(:has(.fta-hero)) main h3 {
+.gallery-header p {
     color: #ffffff !important;
 }
 
-body:not(:has(.fta-hero)) main p {
-    color: #ffffff !important;
+.gallery-card {
+    overflow: hidden;
+    border: none;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 5px 18px rgba(0, 30, 100, 0.16);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-body:not(:has(.fta-hero)) main .text-secondary {
-    color: #f0f6ff !important;
+.gallery-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(0, 30, 100, 0.22);
 }
 
-body:not(:has(.fta-hero)) main .text-center h1,
-body:not(:has(.fta-hero)) main .text-center p {
-    color: #ffffff !important;
+.gallery-image {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
 }
 
-body:not(:has(.fta-hero)) main .card h1,
-body:not(:has(.fta-hero)) main .card h2,
-body:not(:has(.fta-hero)) main .card h3,
-body:not(:has(.fta-hero)) main .card h5,
-body:not(:has(.fta-hero)) main .card p {
-    color: #212529 !important;
+.gallery-card .card-title {
+    color: #172554 !important;
 }
 
-body:not(:has(.fta-hero)) main .card .text-primary {
-    color: #3768f5 !important;
+.gallery-card .card-text {
+    color: #334155 !important;
+    opacity: 1 !important;
+    line-height: 1.7;
+}
+
+.gallery-empty {
+    padding: 45px 20px;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #334155;
+}
+
+.gallery-empty h4,
+.gallery-empty p {
+    color: #334155 !important;
+}
+
+@media (max-width: 576px) {
+    .gallery-section {
+        padding: 10px 0;
+    }
+
+    .gallery-image {
+        height: 200px;
+    }
 }
